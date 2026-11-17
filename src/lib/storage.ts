@@ -1,4 +1,4 @@
-import { AudiobookProgress } from '@/types/guide'
+import { AudiobookProgress, VoiceGender } from '@/types/guide'
 
 const PROGRESS_KEY = 'habla_confianza_audiobook_progress'
 
@@ -9,6 +9,13 @@ const defaultProgress: AudiobookProgress = {
   completedChapters: [],
   completedDays: [],
   playbackRate: 1.0,
+  voiceGender: 'femenina',
+}
+
+export const loadVoiceGender = (): VoiceGender => loadAudiobookProgress().voiceGender
+
+export const saveVoiceGender = (gender: VoiceGender) => {
+  saveAudiobookProgress({ voiceGender: gender })
 }
 
 export const loadAudiobookProgress = (): AudiobookProgress => {

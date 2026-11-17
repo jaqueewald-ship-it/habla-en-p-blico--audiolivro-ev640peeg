@@ -16,16 +16,29 @@ import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { plan21Days } from '@/data/guidePlan21'
-import { loadAudiobookProgress, isDayCompleted } from '@/lib/storage'
-import { AudiobookProgress } from '@/types/guide'
+import {
+  loadAudiobookProgress,
+  isDayCompleted,
+  loadVoiceGender,
+  saveVoiceGender,
+} from '@/lib/storage'
+import { VoiceGenderSelect } from '@/components/VoiceGenderSelect'
+import { AudiobookProgress, VoiceGender } from '@/types/guide'
 
 export default function Plano21Dias() {
   const [selectedPhase, setSelectedPhase] = useState<'all' | '1' | '2' | '3'>('all')
   const [progress, setProgress] = useState<AudiobookProgress | null>(null)
+  const [voiceGender, setVoiceGender] = useState<VoiceGender>('femenina')
 
   useEffect(() => {
     setProgress(loadAudiobookProgress())
+    setVoiceGender(loadVoiceGender())
   }, [])
+
+  const handleVoiceGenderChange = (gender: VoiceGender) => {
+    setVoiceGender(gender)
+    saveVoiceGender(gender)
+  }
 
   const completedDaysCount = progress?.completedDays?.length || 0
   const completionPercentage = Math.round((completedDaysCount / 21) * 100)
@@ -100,6 +113,14 @@ export default function Plano21Dias() {
             value={completionPercentage}
             className="h-2.5 bg-blue-200/60 dark:bg-blue-900/50 [&>div]:bg-blue-600"
           />
+
+          {/* Seletor de gênero da voz — vale para a narração de todos os dias */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span className="text-xs text-muted-foreground">
+              Voz da narração (vale para todos os capítulos e dias)
+            </span>
+            <VoiceGenderSelect value={voiceGender} onChange={handleVoiceGenderChange} />
+          </div>
         </CardContent>
       </Card>
 

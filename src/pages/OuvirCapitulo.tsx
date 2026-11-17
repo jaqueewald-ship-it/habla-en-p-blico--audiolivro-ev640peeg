@@ -34,13 +34,16 @@ import {
   getDayByNumber,
 } from '@/data'
 import { useSpeechSynthesis, ParagraphItem } from '@/hooks/use-speech-synthesis'
+import { VoiceGenderSelect } from '@/components/VoiceGenderSelect'
 import {
   loadAudiobookProgress,
   saveAudiobookProgress,
   markChapterCompleted,
   markDayCompleted,
+  loadVoiceGender,
+  saveVoiceGender,
 } from '@/lib/storage'
-import { GuidePart } from '@/types/guide'
+import { GuidePart, VoiceGender } from '@/types/guide'
 
 export default function OuvirCapitulo() {
   const { id } = useParams<{ id: string }>()
@@ -86,6 +89,7 @@ export default function OuvirCapitulo() {
   // Load saved initial paragraph index for this chapter
   const [initialParagraphIndex, setInitialParagraphIndex] = useState(0)
   const [initialRate, setInitialRate] = useState(1.0)
+  const [voiceGender, setVoiceGender] = useState<VoiceGender>('femenina')
   const [checkedListItems, setCheckedListItems] = useState<Record<number, boolean>>({})
 
   useEffect(() => {
@@ -98,6 +102,7 @@ export default function OuvirCapitulo() {
     if (saved.playbackRate) {
       setInitialRate(saved.playbackRate)
     }
+    setVoiceGender(saved.voiceGender || 'femenina')
 
     // Save that user opened this chapter
     saveAudiobookProgress({
@@ -120,10 +125,12 @@ export default function OuvirCapitulo() {
     previousParagraph,
     goToParagraph,
     changeRate,
+    changeVoiceGender,
   } = useSpeechSynthesis({
     paragraphs: flattenedParagraphs,
     initialIndex: initialParagraphIndex,
     initialRate: initialRate,
+    initialVoiceGender: voiceGender,
     onParagraphChange: (idx) => {
       saveAudiobookProgress({
         lastChapterId: activeId,
@@ -157,6 +164,12 @@ export default function OuvirCapitulo() {
     const rate = parseFloat(val)
     changeRate(rate)
     saveAudiobookProgress({ playbackRate: rate })
+  }
+
+  const handleVoiceGenderChange = (gender: VoiceGender) => {
+    setVoiceGender(gender)
+    saveVoiceGender(gender)
+    changeVoiceGender(gender)
   }
 
   const handleToggleChecklist = (idx: number) => {
@@ -411,8 +424,8 @@ export default function OuvirCapitulo() {
 
           {/* Player Controls */}
           <div className="flex items-center justify-between gap-2 pt-1">
-            {/* Speed control */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            {/* Speed + voice gender control */}
+            <div className="flex items-start gap-2 shrink-0">
               <Select value={playbackRate.toString()} onValueChange={handleRateSelect}>
                 <SelectTrigger className="h-9 w-20 text-xs font-semibold">
                   <SelectValue placeholder="1x" />
@@ -426,6 +439,7 @@ export default function OuvirCapitulo() {
                   <SelectItem value="1.5">1.5x</SelectItem>
                 </SelectContent>
               </Select>
+              <VoiceGenderSelect value={voiceGender} onChange={handleVoiceGenderChange} />
             </div>
 
             {/* Play/Pause/Rewind/Forward buttons */}

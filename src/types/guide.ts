@@ -34,6 +34,8 @@ export interface GuidePart {
   sections: SectionContent[]
 }
 
+export type VoiceGender = 'femenina' | 'masculina'
+
 export interface AudiobookProgress {
   lastChapterId: string
   lastParagraphIndex: number
@@ -41,4 +43,5 @@ export interface AudiobookProgress {
   completedChapters: string[]
   completedDays: number[]
   playbackRate: number
+  voiceGender: VoiceGender
 }
