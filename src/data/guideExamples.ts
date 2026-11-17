@@ -1,34 +1,24 @@
 import { GuidePart } from '@/types/guide'
 
+const intro =
+  'Los ejemplos siguientes son ficticios. Ajusta datos, duración y vocabulario a tu contexto. Los tiempos son orientativos: cronometra tu propia versión.'
+
 export const guideExamples: GuidePart[] = [
   {
     id: 'ejemplo-1',
     number: 8,
-    title: 'Ejemplo Completo 1: Presentación ejecutiva de alto impacto (Pitch)',
-    subtitle: 'Estructura paso a paso de una propuesta corporativa de 5 minutos',
+    title: 'Presentarte en unos 30 segundos',
+    subtitle: 'Ejemplos completos para adaptar',
     category: 'ejemplos',
-    estimatedMinutes: 8,
-    summary:
-      'Guion narrado de una presentación ejecutiva real aplicando el gancho, el dolor del cliente, la solución y la llamada a la acción.',
+    estimatedMinutes: 1,
+    summary: intro,
     sections: [
       {
-        id: 'ej1-s1',
-        title: 'El guion maestro en acción',
+        id: 'ejemplo-1-1',
+        title: 'Presentarte en unos 30 segundos',
         paragraphs: [
-          'A continuación escucharás un modelo completo de presentación ejecutiva de cinco minutos, diseñado para convencer a un comité de dirección o inversionistas exigentes.',
-          '«Imaginemos que cada mañana, su equipo de operaciones pierde noventa minutos solo en ordenar correos duplicados y conciliar hojas de cálculo. Eso representa más de cuatrocientas horas al mes de talento desperdiciado.»',
-          '«Hoy vengo a presentarles el Sistema Prisma: una plataforma que automatiza el flujo de datos en tiempo real sin obligar a cambiar sus herramientas actuales.»',
-          '«En las tres empresas piloto donde lo implementamos el último trimestre, redujimos el tiempo de respuesta a clientes de cuatro horas a once minutos, incrementando la satisfacción neta en un treinta y ocho por ciento.»',
-          '«Para iniciar esta transformación, solo requerimos una fase de prueba de tres semanas con el departamento de finanzas. Los invito a que aprobemos hoy mismo el inicio del piloto.»',
-        ],
-      },
-      {
-        id: 'ej1-s2',
-        title: 'Análisis de las técnicas utilizadas',
-        paragraphs: [
-          'Nota cómo el orador no comenzó con datos técnicos complejos, sino con una imagen mental vívida del dolor operativo.',
-          'Utilizó números concretos pero digeribles: noventa minutos, cuatrocientas horas, once minutos, treinta y ocho por ciento.',
-          'Cerró con una llamada a la acción específica y de bajo riesgo: un piloto de tres semanas en un solo departamento.',
+          '«Hola, soy Elena. Trabajo en atención al cliente y este mes colaboraré con el equipo de operaciones. Mi tarea será reunir las dudas más frecuentes y proponer respuestas más claras. Me interesa conocer cómo registran hoy las consultas. Al terminar la reunión, me gustaría acordar con quién puedo revisar ese proceso».',
+          'Estructura: quién eres, qué haces, por qué importa y qué necesitas. No hace falta contar toda tu trayectoria.',
         ],
       },
     ],
@@ -36,31 +26,18 @@ export const guideExamples: GuidePart[] = [
   {
     id: 'ejemplo-2',
     number: 9,
-    title: 'Ejemplo Completo 2: Discurso motivacional y de liderazgo de equipo',
-    subtitle: 'Cómo inspirar a un grupo en momentos de incertidumbre y cambio profundo',
+    title: 'Proponer una mejora en aproximadamente un minuto',
+    subtitle: 'Ejemplos completos para adaptar',
     category: 'ejemplos',
-    estimatedMinutes: 9,
-    summary:
-      'Guion narrado de un mensaje de liderazgo empático que reconoce las dificultades pero infunde convicción y propósito colectivo.',
+    estimatedMinutes: 1,
+    summary: intro,
     sections: [
       {
-        id: 'ej2-s1',
-        title: 'El discurso en momentos de cambio',
+        id: 'ejemplo-2-1',
+        title: 'Proponer una mejora en aproximadamente un minuto',
         paragraphs: [
-          'Escucha cómo un líder aborda a su equipo frente a una reestructuración difícil:',
-          '«Sé perfectamente que los últimos dos meses han sido agotadores. Sé que muchos de ustedes se han preguntado si todo este esfuerzo extra realmente vale la pena o si estamos navegando a ciegas.»',
-          '«Quiero ser completamente transparente con ustedes: el desafío que tenemos por delante es el más exigente que esta organización ha enfrentado en diez años. No tengo todas las respuestas perfectas hoy, pero tengo una certeza inquebrantable.»',
-          '«Esa certeza son cada uno de ustedes. Lo que construimos juntos cuando lanzamos la división regional demostró que nuestra mayor fortaleza no es el presupuesto ni la tecnología, sino nuestra capacidad de apoyarnos cuando el viento sopla en contra.»',
-          '«No les pido que dejen de sentir incertidumbre; les pido que canalicemos esa energía en lo que sí podemos controlar hoy: la excelencia de nuestro trabajo y la generosidad con nuestros compañeros. Estoy a su lado en cada paso.»',
-        ],
-      },
-      {
-        id: 'ej2-s2',
-        title: 'Por qué funciona esta alocución',
-        paragraphs: [
-          'El líder no niega el cansancio; valida el sentimiento del equipo. Esta empatía inicial neutraliza el cinismo.',
-          'Evita promesas irreales y se apoya en evidencias del pasado colectivo («lo que construimos cuando lanzamos la división regional»).',
-          'Usa el pronombre "nosotros" y concluye ofreciendo respaldo tangible, transmitiendo calma desde la vulnerabilidad auténtica.',
+          '«Propongo que probemos una agenda compartida durante dos semanas. Hoy confirmamos las citas por varios canales y a veces duplicamos una reserva. Una agenda común nos permitiría ver los horarios disponibles y dejar registrado quién confirmó cada turno. Por ejemplo, si una persona cambia su cita por teléfono, el cambio quedaría visible para quien responde los mensajes. Para empezar, podemos usar una sola agenda con acceso limitado al equipo y definir quién actualiza cada dato. Yo puedo preparar la estructura y explicar su uso en la próxima reunión. Al final de las dos semanas revisaremos si hubo menos confusiones. Hoy necesitamos decidir quién participará en la prueba y desde qué fecha».',
+          'Estructura: propuesta, problema, ejemplo, prueba y decisión. Comprueba que las herramientas y los datos mencionados sean adecuados para tu organización.',
         ],
       },
     ],
@@ -68,29 +45,85 @@ export const guideExamples: GuidePart[] = [
   {
     id: 'ejemplo-3',
     number: 10,
-    title: 'Ejemplo Completo 3: Charla divulgativa o conferencia estilo TED',
-    subtitle: 'El arte de hacer fascinante un concepto abstracto a través de una historia personal',
+    title: 'Un discurso de unos tres minutos',
+    subtitle: 'Ejemplos completos para adaptar',
     category: 'ejemplos',
-    estimatedMinutes: 10,
-    summary:
-      'Guion narrado de una charla estilo TED donde una idea científica o filosófica se hace memorable mediante metáforas cotidianas.',
+    estimatedMinutes: 3,
+    summary: intro,
     sections: [
       {
-        id: 'ej3-s1',
-        title: 'El relato transformador',
+        id: 'ejemplo-3-1',
+        title: 'Un discurso de unos tres minutos',
         paragraphs: [
-          '«Cuando tenía siete años, mi abuelo me mostró un reloj de cuerda que había pertenecido a su propio padre. Me dijo: este reloj funciona no por la fuerza de sus ruedas, sino por la tensión constante del muelle interior.»',
-          '«Durante casi toda mi vida adulta creí que el estrés era el enemigo público número uno de mi salud y mi creatividad. Intenté evitar la tensión a toda costa, buscando una comodidad que, paradójicamente, me dejaba vacío y estancado.»',
-          '«Hasta que comprendí lo que el abuelo me había enseñado: los seres humanos somos como ese mecanismo. Sin un nivel óptimo de tensión propositiva, nos detenemos. El problema nunca fue la presión; el problema fue carecer de un propósito que justificara esa presión.»',
-          '«La próxima vez que sientan que la vida les exige más de lo que creen soportar, no deseen que las cosas sean más fáciles; deseen recordar para qué decidieron comenzar este camino.»',
+          'Tema: reuniones con un próximo paso claro. Ensaya y ajusta; no aceleres para encajar el texto.',
+          '«¿Alguna vez salieron de una reunión sin saber quién iba a hacer qué? A mí me ocurrió hace poco. Habíamos conversado sobre una actividad, todos parecíamos de acuerdo y, dos días después, descubrimos que cada persona esperaba que otra enviara la invitación. Nos faltó cerrar la conversación con una decisión concreta.',
+          'Hoy quiero proponer una forma sencilla de terminar nuestras reuniones: dejar por escrito la acción, la persona responsable y la fecha. No necesitamos una aplicación nueva. Podemos empezar con tres líneas en el documento que ya usamos.',
+          'La primera línea es la acción. Expresiones como “revisar el tema” son difíciles de comprobar. En cambio, “comparar dos presupuestos y recomendar uno” indica qué resultado esperamos. Antes de cerrar un punto, podemos preguntar: ¿qué debería estar terminado cuando volvamos a hablar? Si la respuesta sigue siendo ambigua, todavía necesitamos precisar la tarea.',
+          'La segunda línea es la persona responsable. Esto no significa que alguien tenga que hacerlo todo. Significa que sabemos quién coordinará la tarea y avisará si necesita ayuda. En el caso de la invitación, habría bastado con decir: “Yo preparo el texto y tú confirmas la lista”. Así también podemos detectar si alguien ya tiene demasiadas tareas y repartirlas mejor.',
+          'La tercera línea es la fecha. No se trata de imponer plazos sin escuchar. Se trata de acordar cuándo necesitamos el resultado y qué dependencias existen. Si falta información, podemos fijar una fecha para conseguirla antes de prometer la entrega final. Una fecha revisable y explícita nos orienta más que un “lo vemos pronto”.',
+          'Propongo probar este cierre en las próximas dos reuniones. Reservaremos los últimos minutos para leer los acuerdos y confirmar que todos los entienden. Una persona anotará las tres líneas y las compartirá por el canal habitual. Si aparece una dificultad, podremos comunicarla antes de que llegue el plazo.',
+          'Al terminar la prueba, revisaremos dos preguntas: ¿nos quedó más claro el próximo paso?, ¿hubo tareas que nadie asumió? Con esas respuestas decidiremos si mantenemos el formato o lo cambiamos.',
+          'Mi propuesta, entonces, es simple: antes de levantarnos, confirmar acción, responsable y fecha. Para empezar hoy, necesitamos elegir quién registrará los acuerdos de esta reunión. ¿Quién puede asumir esa tarea?»',
+          'Tarjeta de apoyo: invitación olvidada / acción concreta / responsable / fecha / prueba de dos reuniones / elegir quién registra. La tarjeta contiene ideas, no el discurso entero.',
         ],
       },
+    ],
+  },
+  {
+    id: 'ejemplo-4',
+    number: 11,
+    title: 'Responder en un examen oral',
+    subtitle: 'Ejemplos completos para adaptar',
+    category: 'ejemplos',
+    estimatedMinutes: 1,
+    summary: intro,
+    sections: [
       {
-        id: 'ej3-s2',
-        title: 'Diseño retórico del ejemplo',
+        id: 'ejemplo-4-1',
+        title: 'Responder en un examen oral',
         paragraphs: [
-          'La metáfora del reloj de cuerda sirve de ancla mnemotécnica: el oyente recordará la lección cada vez que mire un reloj analógico.',
-          'Sigue el arco del héroe: creencia equivocada inicial, momento de epifanía o revelación, y nueva perspectiva ofrecida como regalo al público.',
+          'Pregunta: «¿Qué es la comunicación asertiva?»',
+          '«Es expresar una necesidad o una opinión con claridad y respeto por la otra persona. No implica conseguir siempre lo que quiero, sino decirlo de forma directa, sin agredir ni ocultarlo. Por ejemplo, ante una tarea que no puedo terminar hoy, podría decir: “Hoy puedo entregar la primera parte; para completar la segunda necesito hasta mañana”. En ese ejemplo expreso una limitación y propongo una alternativa».',
+          'Estructura: definición, explicación y ejemplo. Para un examen real, prepara el contenido con las fuentes de tu asignatura.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ejemplo-5',
+    number: 12,
+    title: 'De una intervención confusa a una clara',
+    subtitle: 'Ejemplos completos para adaptar',
+    category: 'ejemplos',
+    estimatedMinutes: 1,
+    summary: intro,
+    sections: [
+      {
+        id: 'ejemplo-5-1',
+        title: 'De una intervención confusa a una clara',
+        paragraphs: [
+          'Antes: «Bueno, sobre lo de los horarios, estuvimos mirando varias cosas y no sé si podríamos hacer algún cambio, porque a veces se complica y quizá conviene revisarlo».',
+          'Después: «Propongo revisar los horarios del viernes. Dos tareas coinciden a las diez y nos falta una persona para cubrirlas. Podemos mover una a las once. ¿Podemos confirmar hoy quién estará disponible?»',
+          'Qué cambió: aparece la propuesta, se explica el motivo y se pide una decisión. No se trata de eliminar cada muletilla, sino de facilitar la comprensión.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ejemplo-6',
+    number: 13,
+    title: 'Un registro de práctica ya completado',
+    subtitle: 'Ejemplos completos para adaptar',
+    category: 'ejemplos',
+    estimatedMinutes: 1,
+    summary: intro,
+    sections: [
+      {
+        id: 'ejemplo-6-1',
+        title: 'Un registro de práctica ya completado',
+        paragraphs: [
+          'Situación: explicar una propuesta a una compañera durante un minuto. Predicción: «Me voy a trabar y no entenderá nada». Nervios antes/después: 6/6. Hechos: hice una pausa, retomé la tarjeta y terminé. Ella pudo resumir la propuesta. Aprendizaje: una pausa no impidió entenderme. Próximo ajuste: decir la decisión solicitada al final.',
+          'Aunque los nervios no bajaron, hubo una conducta útil y evidencia nueva. Las puntuaciones son un registro personal, no una prueba diagnóstica.',
         ],
       },
     ],
