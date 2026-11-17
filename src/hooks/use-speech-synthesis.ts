@@ -104,6 +104,25 @@ export const useSpeechSynthesis = ({
     }
   }
 
+  // Guarantee that EVERY utterance gets a voice defined: if the async voice
+  // selection has not run yet (user pressed play immediately), pick one
+  // synchronously from whatever getVoices() currently returns.
+  const ensureVoice = (): SpeechSynthesisVoice | null => {
+    if (voiceRef.current) return voiceRef.current
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
+    const voices = window.speechSynthesis.getVoices()
+    if (!voices || voices.length === 0) return null
+    const pick = pickVoice(voices, voiceGenderRef.current)
+    const best =
+      pick.voice || voices.find((v) => v.lang.toLowerCase().startsWith('es')) || voices[0]
+    if (best) {
+      voiceRef.current = best
+      setVoice(best)
+      refreshAvailability(best)
+    }
+    return voiceRef.current
+  }
+
   // Select a good Spanish voice (async on most browsers, via voiceschanged)
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -127,12 +146,17 @@ export const useSpeechSynthesis = ({
 
     updateVoices()
     window.speechSynthesis.addEventListener('voiceschanged', updateVoices)
-    // Some browsers populate the list only after a short delay.
-    const t = window.setTimeout(updateVoices, 250)
+    // Some browsers populate the list only after a short delay (and Chrome may
+    // return an empty list on the first getVoices() call): retry a few times.
+    const t1 = window.setTimeout(updateVoices, 250)
+    const t2 = window.setTimeout(updateVoices, 1000)
+    const t3 = window.setTimeout(updateVoices, 2500)
 
     return () => {
       window.speechSynthesis.removeEventListener('voiceschanged', updateVoices)
-      window.clearTimeout(t)
+      window.clearTimeout(t1)
+      window.clearTimeout(t2)
+      window.clearTimeout(t3)
       window.speechSynthesis.cancel()
     }
   }, [refreshAvailability])
@@ -182,15 +206,16 @@ export const useSpeechSynthesis = ({
         if (!isMountedRef.current || generation !== speakGenerationRef.current) return
 
         const utterance = new SpeechSynthesisUtterance(paragraph.text)
-        utterance.lang = 'es-ES'
         utterance.rate = playbackRateRef.current
 
-        if (voiceRef.current) {
-          utterance.voice = voiceRef.current
-        }
-        // Always hint the language explicitly too — some engines pick the
-        // default (non-Spanish) voice when only .lang is trusted.
-        if (!voiceRef.current) {
+        // ALWAYS define utterance.voice on every path (first play, resume,
+        // skip, gender change). Falls back to lang hint only if the device
+        // truly exposes no voices yet.
+        const v = ensureVoice()
+        if (v) {
+          utterance.voice = v
+          utterance.lang = v.lang || 'es-ES'
+        } else {
           utterance.lang = navigator.language?.startsWith('es') ? navigator.language : 'es-ES'
         }
 

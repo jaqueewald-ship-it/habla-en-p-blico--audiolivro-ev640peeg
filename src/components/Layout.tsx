@@ -7,7 +7,7 @@ import { Navbar } from './Navbar'
 
 export default function Layout() {
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50/50 dark:bg-slate-950/50 text-foreground selection:bg-amber-500/20 selection:text-amber-900 dark:selection:text-amber-200">
+    <div className="flex flex-col min-h-screen bg-background text-foreground selection:bg-amber-500/20 selection:text-amber-900 dark:selection:text-amber-200">
       <Navbar />
       <main className="flex-1 flex flex-col">
         <Outlet />

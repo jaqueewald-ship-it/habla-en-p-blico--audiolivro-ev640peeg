@@ -93,7 +93,7 @@ export default function Plano21Dias() {
       </div>
 
       {/* Card de Progresso do Plano */}
-      <Card className="border-blue-200 dark:border-blue-900/50 bg-linear-to-r from-blue-50/70 to-indigo-50/40 dark:from-blue-950/30 dark:to-indigo-950/20">
+      <Card className="border-blue-200 dark:border-blue-900/50 bg-gradient-to-r from-blue-50/70 to-indigo-50/40 dark:from-blue-950/30 dark:to-indigo-950/20">
         <CardContent className="p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>

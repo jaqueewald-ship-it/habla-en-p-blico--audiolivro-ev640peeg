@@ -255,13 +255,23 @@ export default function OuvirCapitulo() {
             <CardContent className="p-4 flex items-start gap-3 text-blue-900 dark:text-blue-200 text-xs sm:text-sm">
               <AlertCircle className="w-5 h-5 shrink-0 text-blue-600" />
               <span>
-                Este dispositivo no tiene ninguna voz en español de género{' '}
-                {voiceGender === 'femenina' ? 'femenino' : 'masculino'} (
-                {availability.total === 1
-                  ? 'solo hay 1 voz en español disponible'
-                  : `${availability.total} voces en español disponibles`}
-                ). Se mantendrá la voz actual y el audio sonará igual hasta que instales más voces
-                en los ajustes del sistema.
+                {availability.total === 1 ? (
+                  <>
+                    Este dispositivo tiene solo 1 voz en español disponible, por lo que el audio
+                    será el mismo en los dos géneros. Para tener voz femenina y masculina reales,
+                    instala más voces en los ajustes del sistema (Windows:{' '}
+                    <em>Configuración → Hora e idioma → Voz</em>; Android:{' '}
+                    <em>Ajustes → Accesibilidad → Salida de texto a voz</em>).
+                  </>
+                ) : (
+                  <>
+                    Este dispositivo no tiene ninguna voz en español de género{' '}
+                    {voiceGender === 'femenina' ? 'femenino' : 'masculino'} (
+                    {`${availability.total} voces en español disponibles`}). Se mantendrá la voz
+                    actual y el audio sonará igual hasta que instales más voces en los ajustes del
+                    sistema.
+                  </>
+                )}
               </span>
             </CardContent>
           </Card>
