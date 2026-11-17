@@ -18,7 +18,7 @@ export default function Layout() {
             Guía <strong>Habla con más confianza</strong> · Audiolibro práctico en español con
             narración por voz sintetizada en tiempo real.
           </p>
-          <p className="text-muted-foreground/80">Progresso salvo localmente no seu navegador.</p>
+          <p>Progresso salvo localmente no seu navegador.</p>
         </div>
       </footer>
     </div>

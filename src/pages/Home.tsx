@@ -113,7 +113,7 @@ export default function Home() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
                 Treine falar em público ouvindo e praticando.
               </h2>
-              <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-100 max-w-xl leading-relaxed">
                 Ouça o conteúdo integral da guia em espanhol neutro diretamente pelo navegador, com
                 texto sincronizado, controle de velocidade e o plano completo de 21 dias.
               </p>
@@ -123,7 +123,7 @@ export default function Home() {
             {progress && (
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-2">
                 <div className="flex items-center justify-between text-xs sm:text-sm">
-                  <span className="text-slate-300">
+                  <span className="text-slate-100">
                     {progress.lastChapterId
                       ? `Você parou em: ${currentChapter?.title || 'Introdução'}`
                       : 'Pronto para começar sua primeira sessão'}
@@ -179,7 +179,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={handleResetProgress}
-                  className="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1 transition-colors underline-offset-4 hover:underline"
+                  className="text-xs text-slate-200 hover:text-white flex items-center gap-1 transition-colors underline-offset-4 hover:underline"
                 >
                   <RotateCcw className="w-3 h-3" />
                   Reiniciar progresso de escuta
