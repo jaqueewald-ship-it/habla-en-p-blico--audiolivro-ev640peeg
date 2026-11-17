@@ -126,6 +126,7 @@ export default function OuvirCapitulo() {
     goToParagraph,
     changeRate,
     changeVoiceGender,
+    availability,
   } = useSpeechSynthesis({
     paragraphs: flattenedParagraphs,
     initialIndex: initialParagraphIndex,
@@ -244,6 +245,27 @@ export default function OuvirCapitulo() {
           {currentContent.subtitle}
         </p>
       </div>
+
+      {/* Aviso honesto: el dispositivo no tiene voces en español del género elegido */}
+      {isSupported &&
+        availability.ready &&
+        availability.total > 0 &&
+        !availability.currentMatchesGender && (
+          <Card className="border-blue-200 dark:border-blue-900 bg-blue-50/40 dark:bg-blue-950/20">
+            <CardContent className="p-4 flex items-start gap-3 text-blue-900 dark:text-blue-200 text-xs sm:text-sm">
+              <AlertCircle className="w-5 h-5 shrink-0 text-blue-600" />
+              <span>
+                Este dispositivo no tiene ninguna voz en español de género{' '}
+                {voiceGender === 'femenina' ? 'femenino' : 'masculino'} (
+                {availability.total === 1
+                  ? 'solo hay 1 voz en español disponible'
+                  : `${availability.total} voces en español disponibles`}
+                ). Se mantendrá la voz actual y el audio sonará igual hasta que instales más voces
+                en los ajustes del sistema.
+              </span>
+            </CardContent>
+          </Card>
+        )}
 
       {/* Warning if Speech API is not supported in the user's browser */}
       {!isSupported && (

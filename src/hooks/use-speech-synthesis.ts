@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import type { VoiceGender } from '@/types/guide'
+import { pickVoice, countVoicesByGender, matchesGender } from '@/lib/voicePicker'
 
 export interface ParagraphItem {
   id: string
@@ -8,51 +9,15 @@ export interface ParagraphItem {
   globalIndex: number
 }
 
-// Well-known Spanish TTS voice names mapped to a gender.
-const FEMALE_VOICE_HINTS = [
-  'sabina',
-  'helena',
-  'monica',
-  'elvira',
-  'laura',
-  'paulina',
-  'dalia',
-  'salome',
-  'camila',
-  'isabela',
-  'marisol',
-  'esperanza',
-  'lucia',
-  'elena',
-  'conda',
-]
-
-const MALE_VOICE_HINTS = [
-  'jorge',
-  'diego',
-  'paulo',
-  'pablo',
-  'javier',
-  'carlos',
-  'juan',
-  'gonzalo',
-  'alvaro',
-  'mateo',
-  'tomas',
-  'lorenzo',
-  'gerardo',
-  'andres',
-  'liberto',
-]
-
-const matchesGender = (v: SpeechSynthesisVoice, gender: VoiceGender): boolean => {
-  const name = v.name.toLowerCase()
-  const hints = gender === 'femenina' ? FEMALE_VOICE_HINTS : MALE_VOICE_HINTS
-  return hints.some((hint) => name.includes(hint))
+export interface VoiceAvailability {
+  femenina: number
+  masculina: number
+  total: number
+  /** whether the CURRENT voice actually corresponds to the selected gender */
+  currentMatchesGender: boolean
+  /** true once the browser has delivered a non-empty voice list */
+  ready: boolean
 }
-
-const FEMALE_DEFAULTS = ['google español', 'microsoft sabina', 'monica', 'paulina', 'helena']
-const MALE_DEFAULTS = ['google español', 'jorge', 'diego', 'pablo', 'paulo']
 
 interface UseSpeechSynthesisProps {
   paragraphs: ParagraphItem[]
@@ -62,6 +27,10 @@ interface UseSpeechSynthesisProps {
   onParagraphChange?: (index: number) => void
   onCompleted?: () => void
 }
+
+// Chrome ignores (or glitches) a speak() issued in the same tick as cancel();
+// a small delay after cancel() makes the restart reliable.
+const RESPEAK_DELAY_MS = 80
 
 export const useSpeechSynthesis = ({
   paragraphs,
@@ -78,6 +47,13 @@ export const useSpeechSynthesis = ({
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null)
   const [voiceGender, setVoiceGender] = useState<VoiceGender>(initialVoiceGender)
   const [isSupported, setIsSupported] = useState(true)
+  const [availability, setAvailability] = useState<VoiceAvailability>({
+    femenina: 0,
+    masculina: 0,
+    total: 0,
+    currentMatchesGender: false,
+    ready: false,
+  })
 
   const isMountedRef = useRef(true)
   const currentIndexRef = useRef(currentIndex)
@@ -86,47 +62,49 @@ export const useSpeechSynthesis = ({
   const isPlayingRef = useRef(isPlaying)
   isPlayingRef.current = isPlaying
 
+  const isPausedRef = useRef(isPaused)
+  isPausedRef.current = isPaused
+
   const playbackRateRef = useRef(playbackRate)
   playbackRateRef.current = playbackRate
 
   const voiceGenderRef = useRef(voiceGender)
   voiceGenderRef.current = voiceGender
 
-  // Synchronous mirror of the voice state, so an in-flight narration can be
-  // restarted with the NEW voice immediately (state updates come one render later).
+  // Synchronous mirrors, so an in-flight narration restarts with the NEW
+  // settings immediately (state updates come one render later).
   const voiceRef = useRef<SpeechSynthesisVoice | null>(voice)
   voiceRef.current = voice
 
-  // Pick the best available Spanish voice for the requested gender.
-  // Falls back to the previous voice (never breaks) when the device has no
-  // voice of that gender.
-  const pickVoice = useCallback(
-    (allVoices: SpeechSynthesisVoice[], gender: VoiceGender): SpeechSynthesisVoice | null => {
-      const spanishVoices = allVoices.filter(
-        (v) => v.lang.startsWith('es-') || v.lang.toLowerCase() === 'es',
-      )
-      if (spanishVoices.length === 0) return null
+  // Guard against the cancel() race: when we cancel the current utterance to
+  // restart (rate/gender change, skip), the old utterance's onend/onerror
+  // still fire. Each restart bumps the generation; stale handlers do nothing,
+  // so the old chain can never queue the NEXT paragraph over the new one.
+  const speakGenerationRef = useRef(0)
 
-      const gendered = spanishVoices.filter((v) => matchesGender(v, gender))
-      const defaults = gender === 'femenina' ? FEMALE_DEFAULTS : MALE_DEFAULTS
+  // Keep a strong reference to the live utterance (Chrome GC quirk).
+  const currentUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
+  const respeakTimerRef = useRef<number | null>(null)
 
-      const best =
-        gendered.find(
-          (v) =>
-            v.name.includes('Natural') ||
-            v.name.includes('Google') ||
-            v.name.includes('Microsoft') ||
-            v.name.includes('Premium'),
-        ) ||
-        gendered.find((v) => defaults.some((d) => v.name.toLowerCase().includes(d))) ||
-        gendered[0]
+  const refreshAvailability = useCallback((v: SpeechSynthesisVoice | null) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    const all = window.speechSynthesis.getVoices()
+    const counts = countVoicesByGender(all)
+    setAvailability({
+      ...counts,
+      currentMatchesGender: !!v && matchesGender(v, voiceGenderRef.current),
+      ready: all.length > 0,
+    })
+  }, [])
 
-      return best || null
-    },
-    [],
-  )
+  const clearRespeakTimer = () => {
+    if (respeakTimerRef.current !== null) {
+      window.clearTimeout(respeakTimerRef.current)
+      respeakTimerRef.current = null
+    }
+  }
 
-  // Select a good Spanish voice
+  // Select a good Spanish voice (async on most browsers, via voiceschanged)
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       setIsSupported(false)
@@ -137,46 +115,27 @@ export const useSpeechSynthesis = ({
       const voices = window.speechSynthesis.getVoices()
       if (!voices || voices.length === 0) return
 
-      // Prefer a voice matching the chosen gender; if none exists on this
-      // device, keep a high-quality Spanish voice as fallback.
-      const genderedVoice = pickVoice(voices, voiceGenderRef.current)
-
-      const spanishVoices = voices.filter(
-        (v) => v.lang.startsWith('es-') || v.lang.toLowerCase() === 'es',
-      )
-
+      const pick = pickVoice(voices, voiceGenderRef.current)
       const bestVoice =
-        genderedVoice ||
-        spanishVoices.find(
-          (v) =>
-            v.name.includes('Natural') ||
-            v.name.includes('Google') ||
-            v.name.includes('Microsoft') ||
-            v.name.includes('Premium'),
-        ) ||
-        spanishVoices.find(
-          (v) =>
-            v.lang.startsWith('es-ES') || v.lang.startsWith('es-MX') || v.lang.startsWith('es-US'),
-        ) ||
-        spanishVoices[0] ||
-        voices[0]
+        pick.voice || voices.find((v) => v.lang.toLowerCase().startsWith('es')) || voices[0]
 
       if (bestVoice) {
         setVoice(bestVoice)
+        refreshAvailability(bestVoice)
       }
     }
 
     updateVoices()
-    if (window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = updateVoices
-    }
+    window.speechSynthesis.addEventListener('voiceschanged', updateVoices)
+    // Some browsers populate the list only after a short delay.
+    const t = window.setTimeout(updateVoices, 250)
 
     return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-      }
+      window.speechSynthesis.removeEventListener('voiceschanged', updateVoices)
+      window.clearTimeout(t)
+      window.speechSynthesis.cancel()
     }
-  }, [pickVoice])
+  }, [refreshAvailability])
 
   // Sync initial index if paragraphs or initialIndex changes
   useEffect(() => {
@@ -184,6 +143,8 @@ export const useSpeechSynthesis = ({
   }, [initialIndex])
 
   const stop = useCallback(() => {
+    speakGenerationRef.current += 1
+    clearRespeakTimer()
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel()
     }
@@ -202,6 +163,11 @@ export const useSpeechSynthesis = ({
         return
       }
 
+      // Invalidate any in-flight utterance BEFORE cancelling, and defer the
+      // new speak() to the next macrotask so cancel() has fully settled.
+      speakGenerationRef.current += 1
+      const generation = speakGenerationRef.current
+      clearRespeakTimer()
       window.speechSynthesis.cancel()
 
       const paragraph = paragraphs[index]
@@ -212,56 +178,69 @@ export const useSpeechSynthesis = ({
         return
       }
 
-      const utterance = new SpeechSynthesisUtterance(paragraph.text)
-      utterance.lang = 'es-ES'
-      utterance.rate = playbackRateRef.current
+      const startUtterance = () => {
+        if (!isMountedRef.current || generation !== speakGenerationRef.current) return
 
-      if (voiceRef.current) {
-        utterance.voice = voiceRef.current
-      }
+        const utterance = new SpeechSynthesisUtterance(paragraph.text)
+        utterance.lang = 'es-ES'
+        utterance.rate = playbackRateRef.current
 
-      utterance.onstart = () => {
-        if (!isMountedRef.current) return
-        setIsPlaying(true)
-        setIsPaused(false)
-        setCurrentIndex(index)
-        if (onParagraphChange) {
-          onParagraphChange(index)
+        if (voiceRef.current) {
+          utterance.voice = voiceRef.current
         }
-      }
+        // Always hint the language explicitly too — some engines pick the
+        // default (non-Spanish) voice when only .lang is trusted.
+        if (!voiceRef.current) {
+          utterance.lang = navigator.language?.startsWith('es') ? navigator.language : 'es-ES'
+        }
 
-      utterance.onend = () => {
-        if (!isMountedRef.current) return
-        if (isPlayingRef.current) {
-          const nextIdx = index + 1
-          if (nextIdx < paragraphs.length) {
-            speakParagraph(nextIdx)
-          } else {
-            setIsPlaying(false)
-            setIsPaused(false)
-            if (onCompleted) {
-              onCompleted()
+        utterance.onstart = () => {
+          if (!isMountedRef.current || generation !== speakGenerationRef.current) return
+          setIsPlaying(true)
+          setIsPaused(false)
+          setCurrentIndex(index)
+          if (onParagraphChange) {
+            onParagraphChange(index)
+          }
+        }
+
+        utterance.onend = () => {
+          if (!isMountedRef.current || generation !== speakGenerationRef.current) return
+          if (isPlayingRef.current) {
+            const nextIdx = index + 1
+            if (nextIdx < paragraphs.length) {
+              speakParagraph(nextIdx)
+            } else {
+              setIsPlaying(false)
+              setIsPaused(false)
+              if (onCompleted) {
+                onCompleted()
+              }
             }
           }
         }
+
+        utterance.onerror = (event) => {
+          // 'interrupted' or 'canceled' are normal when user skips/restarts
+          if (event.error === 'interrupted' || event.error === 'canceled') {
+            return
+          }
+          if (generation !== speakGenerationRef.current) return
+          console.warn('Speech error event:', event)
+          if (isPlayingRef.current && index + 1 < paragraphs.length) {
+            speakParagraph(index + 1)
+          }
+        }
+
+        currentUtteranceRef.current = utterance
+        try {
+          window.speechSynthesis.speak(utterance)
+        } catch (e) {
+          console.error('Speech synthesis speak failed:', e)
+        }
       }
 
-      utterance.onerror = (event) => {
-        // 'interrupted' or 'canceled' are normal when user skips or pauses
-        if (event.error === 'interrupted' || event.error === 'canceled') {
-          return
-        }
-        console.warn('Speech error event:', event)
-        if (isPlayingRef.current && index + 1 < paragraphs.length) {
-          speakParagraph(index + 1)
-        }
-      }
-
-      try {
-        window.speechSynthesis.speak(utterance)
-      } catch (e) {
-        console.error('Speech synthesis speak failed:', e)
-      }
+      respeakTimerRef.current = window.setTimeout(startUtterance, RESPEAK_DELAY_MS)
     },
     [paragraphs, onParagraphChange, onCompleted, stop],
   )
@@ -336,27 +315,52 @@ export const useSpeechSynthesis = ({
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
 
       const allVoices = window.speechSynthesis.getVoices()
-      if (!allVoices || allVoices.length === 0) return
+      if (!allVoices || allVoices.length === 0) {
+        // Voice list not loaded yet: keep the gender; when voices arrive the
+        // voiceschanged effect picks a voice for the (already updated) gender.
+        refreshAvailability(voiceRef.current)
+        return
+      }
 
-      const next = pickVoice(allVoices, gender)
-      // No voice of the requested gender on this device: keep current voice.
-      if (!next) return
+      const pick = pickVoice(allVoices, gender)
+      refreshAvailability(pick.voice || voiceRef.current)
 
-      const changed = !voiceRef.current || next.voiceURI !== voiceRef.current.voiceURI
-      voiceRef.current = next
-      setVoice(next)
+      if (!pick.voice) return
 
-      // If narrating, restart the current paragraph with the new voice.
-      if (isPlayingRef.current && changed) {
+      const changed = !voiceRef.current || pick.voice.voiceURI !== voiceRef.current.voiceURI
+      voiceRef.current = pick.voice
+      setVoice(pick.voice)
+
+      if (!changed) return
+
+      if (isPlayingRef.current) {
+        // Restart the current paragraph with the new voice, immediately.
         speakParagraph(currentIndexRef.current)
+      } else if (isPausedRef.current) {
+        // A paused utterance cannot change voice: drop it so that pressing
+        // play restarts the current paragraph with the new voice.
+        window.speechSynthesis.cancel()
+        speakGenerationRef.current += 1
+        setIsPaused(false)
+        setIsPlaying(false)
       }
     },
-    [pickVoice, speakParagraph],
+    [speakParagraph, refreshAvailability],
   )
+
+  // Apply the persisted gender when it arrives from localStorage (after the
+  // first render — the hook's useState only sees the initial default).
+  useEffect(() => {
+    if (initialVoiceGender && initialVoiceGender !== voiceGenderRef.current) {
+      changeVoiceGender(initialVoiceGender)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialVoiceGender])
 
   useEffect(() => {
     return () => {
       isMountedRef.current = false
+      clearRespeakTimer()
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel()
       }
@@ -371,6 +375,7 @@ export const useSpeechSynthesis = ({
     playbackRate,
     voiceName: voice?.name || 'Voz por defecto en Español',
     voiceGender,
+    availability,
     play,
     pause,
     stop,
