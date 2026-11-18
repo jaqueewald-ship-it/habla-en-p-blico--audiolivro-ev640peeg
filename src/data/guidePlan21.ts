@@ -268,7 +268,7 @@ const raw: DayRaw[] = [
     objective: 'Realizar una presentación breve ante una persona.',
     minutes: 15,
     steps: [
-      '1. 3 min: acuerda con alguien una práctica y una pregunta de devolución.',
+      '1. 3 min: acuerda con alguien una práctica y una pregunta de retroalimentación.',
       '2. 3 min: prepara el espacio y consulta tus palabras clave.',
       '3. 5 min: presenta de uno a tres minutos y escucha qué entendió.',
       '4. 4 min: anota qué completaste y qué ajustarás.',
@@ -280,7 +280,7 @@ const raw: DayRaw[] = [
   },
   {
     day: 16,
-    title: 'Día 16 · Usar la devolución',
+    title: 'Día 16 · Usar la retroalimentación',
     phase: SEMANA_3,
     objective: 'Convertir un comentario en una mejora específica.',
     minutes: 15,
@@ -293,7 +293,7 @@ const raw: DayRaw[] = [
     ejemplo:
       'Comentario: «No entendí cuándo empieza». Cambio: añadir «La prueba comenzará el lunes».',
     simplificar: 'Trabaja con una observación de tu grabación.',
-    ampliar: 'Pide devolución a alguien que no conozca el tema.',
+    ampliar: 'Pide retroalimentación a alguien que no conozca el tema.',
     registrar: 'Escribe comentario, cambio y resultado observable.',
   },
   {
@@ -309,7 +309,7 @@ const raw: DayRaw[] = [
       '4. 3 min: anota si expresaste la petición y qué respuesta recibiste.',
     ],
     ejemplo:
-      '«Necesitamos elegir una fecha porque el salón requiere reserva. ¿Podemos acordarla hoy?»',
+      '«Necesitamos elegir una fecha porque la sala requiere reserva. ¿Podemos acordarla hoy?»',
     simplificar: 'Haz una pregunta relevante en lugar de una propuesta completa.',
     ampliar: 'Añade un ejemplo y responde una pregunta.',
     registrar: 'Distingue práctica simulada y real; registra la acción que realizaste.',

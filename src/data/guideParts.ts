@@ -118,7 +118,7 @@ export const guideParts: GuidePart[] = [
         title: 'Un apoyo opcional, no un requisito',
         paragraphs: [
           'Antes de hablar, puedes hacer una respiración cómoda y dirigir la atención a tu primera idea. También puedes comenzar sin un ejercicio previo. No esperes a sentirte completamente tranquilo para participar.',
-          'Este programa no exige retenciones de aire, respiración cuadrada ni suspiros repetidos. Si un ejercicio provoca mareo o falta de aire, detenlo y vuelve a respirar normalmente. Si las molestias persisten o se repiten, consulta a un profesional sanitario. No atribuyas automáticamente síntomas nuevos a los nervios.',
+          'Este programa no exige retenciones de aire, respiración cuadrada ni suspiros repetidos. Si un ejercicio provoca mareo o falta de aire, detenlo y vuelve a respirar normalmente. Si las molestias persisten o se repiten, consulta a un profesional de la salud. No atribuyas automáticamente síntomas nuevos a los nervios.',
         ],
       },
       {
@@ -243,7 +243,7 @@ export const guideParts: GuidePart[] = [
           '• Texto grande y contraste suficiente para leer desde el fondo de la sala.',
           '• Imágenes o gráficos que ilustren, no que repitan lo que dices.',
           '• Una cantidad de diapositivas que puedas explicar con calma. Compruébala ensayando; no hay una proporción obligatoria por minuto.',
-          '• Ten una copia impresa o un apoyo en el móvil por si la tecnología falla.',
+          '• Ten una copia impresa o un apoyo en el celular por si la tecnología falla.',
           'Ejercicio (20 minutos)',
           'Escribe tu mensaje en una frase. Después, anota la apertura, las tres ideas y el cierre en una sola hoja. Por último, cronométrate explicando las ideas en voz alta con esa hoja como apoyo: debería durar lo que tienes asignado, sin prisas.',
           'Lista de comprobación',
@@ -270,7 +270,7 @@ export const guideParts: GuidePart[] = [
         title: 'Volumen y proyección',
         paragraphs: [
           'Busca que tu voz se escuche con comodidad, sin apretar la garganta ni empujar el volumen. Prueba una frase a distancia de conversación y pide a otra persona que confirme si la oye. No uses la ubicación de una vibración corporal como prueba de técnica correcta.',
-          'En una sala grande o ruidosa, utiliza un micrófono cuando sea posible. Descansa si la voz está cansada; no compenses gritando ni susurrando. Si hablar produce dolor, esfuerzo persistente o cambios de voz, consulta a un profesional sanitario o de la voz. [3]',
+          'En una sala grande o ruidosa, utiliza un micrófono cuando sea posible. Descansa si la voz está cansada; no compenses gritando ni susurrando. Si hablar produce dolor, esfuerzo persistente o cambios de voz, consulta a un profesional de la salud o de la voz. [3]',
         ],
       },
       {
@@ -293,7 +293,7 @@ export const guideParts: GuidePart[] = [
           '• Prueba distintos tonos en una pregunta; la entonación depende de su sentido y de tu variedad de español.',
           '• Baja el tono al final de una afirmación importante.',
           '• Cambia la intensidad para marcar lo que quieres destacar, no en todo el discurso.',
-          'Ejercicio (5 minutos): di la frase "Esto es importante" de tres formas: neutra, con entusiasmo y con seriedad. Escucha la diferencia con tu móvil.',
+          'Ejercicio (5 minutos): di la frase "Esto es importante" de tres formas: neutra, con entusiasmo y con seriedad. Escucha la diferencia con tu celular.',
         ],
       },
       {

@@ -86,7 +86,7 @@ export const guideExtras: GuidePart[] = [
           '2. Estructura: prepara una intervención de un minuto con apertura, ejemplo y cierre. Revisa si se reconoce el próximo paso.',
           '3. Recuperación: haz una pausa voluntaria y retoma con tu tarjeta. El criterio es continuar, no ocultar el silencio.',
           '4. Límite: responde una pregunta cuyo dato exacto no conoces. Distingue lo que sabes de lo que debes verificar.',
-          '5. Escucha: pide una devolución y conviértela en un cambio concreto. Evita «debo ser más seguro»; usa «diré la propuesta al principio».',
+          '5. Escucha: pide una retroalimentación y conviértela en un cambio concreto. Evita «debo ser más seguro»; usa «diré la propuesta al principio».',
           '6. Transferencia: elige una oportunidad real para hablar y una versión pequeña si necesitas adaptarla. Deja fecha o condición concreta.',
         ],
       },
