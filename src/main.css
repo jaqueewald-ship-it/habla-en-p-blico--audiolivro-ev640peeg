@@ -115,6 +115,35 @@
   }
 }
 
+/* Impressão: a página de entrega (/entrega) esconde botões e elementos interativos,
+   deixando só o conteúdo limpo para o cliente salvar como PDF via caixa de impressão. */
+@media print {
+  [data-no-print],
+  button,
+  nav,
+  header nav {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: #000 !important;
+  }
+
+  [class*='shadow'] {
+    box-shadow: none !important;
+  }
+}
+
 @layer utilities {
   /* KEEP ALL THE ANIMATIONS CLASSES THAT ARE USED BELOW */
   @keyframes accordion-down {

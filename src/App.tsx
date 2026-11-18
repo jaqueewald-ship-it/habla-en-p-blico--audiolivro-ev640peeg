@@ -7,6 +7,7 @@ import Index from './pages/Index'
 import Sumario from './pages/Sumario'
 import Plano21Dias from './pages/Plano21Dias'
 import OuvirCapitulo from './pages/OuvirCapitulo'
+import Entrega from './pages/Entrega'
 import NotFound from './pages/NotFound'
 import Layout from './components/Layout'
 
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/plano-21-dias" element={<Plano21Dias />} />
           <Route path="/ouvir/:id" element={<OuvirCapitulo />} />
         </Route>
+        <Route path="/entrega" element={<Entrega />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </TooltipProvider>
