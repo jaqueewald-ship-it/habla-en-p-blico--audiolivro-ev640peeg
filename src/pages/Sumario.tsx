@@ -135,7 +135,7 @@ export default function Sumario() {
                       >
                         <Link to={`/ouvir/${part.id}`} className="flex items-center gap-1.5">
                           <Play className="w-4 h-4 fill-slate-950" />
-                          <span>Ouvir</span>
+                          <span>Escuchar</span>
                         </Link>
                       </Button>
                     </div>

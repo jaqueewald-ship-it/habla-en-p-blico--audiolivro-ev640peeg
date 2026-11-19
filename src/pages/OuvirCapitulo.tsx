@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom'
 import {
   Play,
   Pause,
@@ -48,7 +48,14 @@ import { GuidePart, VoiceGender } from '@/types/guide'
 export default function OuvirCapitulo() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const searchParams = useSearchParams()
   const activeId = id || 'intro'
+
+  // Autoplay solicitado desde la Home ("Escuchar la introducción"): el
+  // navegador puede exigir un toque adicional; si el speak() programado no
+  // arranca, el botón Reproducir queda visible de inmediato.
+  const wantsAutoplay = searchParams[0].get('autoplay') === '1'
+  const autoplayDoneRef = useRef(false)
 
   const currentContent: GuidePart | undefined = useMemo(() => {
     if (activeId.startsWith('dia-')) {
@@ -147,6 +154,19 @@ export default function OuvirCapitulo() {
       }
     },
   })
+
+  // Autoplay: un único intento cuando el hook de síntesis esté listo. En
+  // muchos navegadores móviles el primer play() debe venir de un gesto del
+  // usuario; si el speak() no arranca, el botón Reproducir queda a la vista.
+  useEffect(() => {
+    if (!wantsAutoplay || autoplayDoneRef.current || !isSupported) return
+    autoplayDoneRef.current = true
+    const t = window.setTimeout(() => {
+      play()
+    }, 350)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsAutoplay, isSupported])
 
   // Auto-scroll the active paragraph into view
   const activeParagraphRef = useRef<HTMLDivElement | null>(null)
@@ -295,9 +315,12 @@ export default function OuvirCapitulo() {
         {currentContent.sections.map((section) => {
           return (
             <section key={section.id} className="space-y-4">
-              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground/90 flex items-center gap-2 pt-2 border-l-2 border-amber-500 pl-3">
-                {section.title}
-              </h2>
+              {/* El título de la intro ya está en el h1 del capítulo: se muestra una sola vez */}
+              {section.title !== currentContent.title && (
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground/90 flex items-center gap-2 pt-2 border-l-2 border-amber-500 pl-3">
+                  {section.title}
+                </h2>
+              )}
 
               <div className="space-y-3.5">
                 {section.paragraphs.map((paragraphText, pIdx) => {
