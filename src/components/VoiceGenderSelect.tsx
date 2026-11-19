@@ -10,8 +10,8 @@ interface VoiceGenderSelectProps {
 }
 
 /**
- * Seletor de gênero da voz da narração (Femenina / Masculina).
- * Reutilizado no player de capítulo e no Plano de 21 Dias.
+ * Selector de género de voz de la narración (Femenina / Masculina).
+ * Reutilizado no reproductor de capítulo y en el Plan de 21 días.
  */
 export function VoiceGenderSelect({ value, onChange, className }: VoiceGenderSelectProps) {
   return (
@@ -21,7 +21,7 @@ export function VoiceGenderSelect({ value, onChange, className }: VoiceGenderSel
         className,
       )}
       role="group"
-      aria-label="Gênero da voz da narração"
+      aria-label="Género de la voz de la narración"
     >
       <Volume2 className="w-3.5 h-3.5 text-amber-500 ml-2 mr-0.5 shrink-0" />
       <Button

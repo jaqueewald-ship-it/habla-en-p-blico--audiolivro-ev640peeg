@@ -195,12 +195,12 @@ export default function OuvirCapitulo() {
   if (!currentContent) {
     return (
       <div className="py-20 text-center max-w-md mx-auto px-4 space-y-4">
-        <h2 className="text-xl font-bold">Conteúdo não encontrado</h2>
+        <h2 className="text-xl font-bold">Contenido no encontrado</h2>
         <p className="text-sm text-muted-foreground">
-          O capítulo solicitado não existe ou o identificador foi digitado incorretamente.
+          El capítulo solicitado no existe o el identificador se escribió de forma incorrecta.
         </p>
         <Button asChild>
-          <Link to="/sumario">Voltar ao Sumário</Link>
+          <Link to="/sumario">Volver al índice</Link>
         </Button>
       </div>
     )
@@ -208,7 +208,7 @@ export default function OuvirCapitulo() {
 
   const totalParagraphs = flattenedParagraphs.length
   const currentProgressPercent =
-    totalParagraphs > 0 ? Math.round(((currentIndex + 1) / totalParagraphs) * 100) : 0
+    totalParagraphs > 0 ? Math.round((currentIndex / totalParagraphs) * 100) : 0
 
   return (
     <div className="py-6 md:py-10 max-w-4xl mx-auto px-4 space-y-8 pb-36">
@@ -219,7 +219,7 @@ export default function OuvirCapitulo() {
           className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground font-medium transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>{activeId.startsWith('dia-') ? 'Plano de 21 Dias' : 'Sumário da Guia'}</span>
+          <span>{activeId.startsWith('dia-') ? 'Plan de 21 días' : 'Índice'}</span>
         </Link>
 
         <div className="flex items-center gap-2">
@@ -231,7 +231,7 @@ export default function OuvirCapitulo() {
             </Badge>
           )}
           <span className="text-xs text-muted-foreground">
-            ~{currentContent.estimatedMinutes} min de escuta
+            ~{currentContent.estimatedMinutes} min de escucha
           </span>
         </div>
       </div>
@@ -283,8 +283,8 @@ export default function OuvirCapitulo() {
           <CardContent className="p-4 flex items-center gap-3 text-amber-800 dark:text-amber-200 text-xs sm:text-sm">
             <AlertCircle className="w-5 h-5 shrink-0 text-amber-600" />
             <span>
-              A API de síntese de voz (Web Speech) não foi detectada neste navegador. Você ainda
-              pode ler o texto integralmente na tela.
+              La síntesis de voz (Web Speech) no está disponible en este navegador. Aun así puedes
+              leer el texto completo en la pantalla.
             </span>
           </CardContent>
         </Card>
@@ -354,7 +354,7 @@ export default function OuvirCapitulo() {
                         {idx + 1}. {q}
                       </span>
                       <textarea
-                        placeholder="Reflita e anote suas impressões da prática aqui..."
+                        placeholder="Reflexiona y anota tus impresiones de la práctica aquí..."
                         rows={2}
                         className="w-full text-xs p-2 rounded-md border border-input bg-background/50 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                       />
@@ -421,7 +421,7 @@ export default function OuvirCapitulo() {
           className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-2"
         >
           <CheckCircle2 className="w-4 h-4" />
-          <span>Marcar como Concluído</span>
+          <span>Marcar como completado</span>
         </Button>
 
         {navLinks.next ? (
@@ -430,7 +430,7 @@ export default function OuvirCapitulo() {
             className="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold"
           >
             <Link to={navLinks.next.route} className="flex items-center gap-2">
-              <span>Próximo: {navLinks.next.title}</span>
+              <span>Siguiente: {navLinks.next.title}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
@@ -448,7 +448,7 @@ export default function OuvirCapitulo() {
               {flattenedParagraphs[currentIndex]?.sectionTitle || currentContent.title}
             </span>
             <span>
-              Parágrafo {currentIndex + 1} de {totalParagraphs} ({currentProgressPercent}%)
+              Párrafo {currentIndex + 1} de {totalParagraphs} ({currentProgressPercent}%)
             </span>
           </div>
 
@@ -482,7 +482,8 @@ export default function OuvirCapitulo() {
                 onClick={previousParagraph}
                 disabled={currentIndex <= 0}
                 className="h-9 w-9 text-foreground hover:bg-muted"
-                title="Voltar ao parágrafo anterior"
+                title="Párrafo anterior"
+                aria-label="Párrafo anterior"
               >
                 <SkipBack className="w-4 h-4" />
               </Button>
@@ -491,7 +492,8 @@ export default function OuvirCapitulo() {
                 size="icon"
                 onClick={isPlaying ? pause : play}
                 className="h-11 w-11 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold shadow-md transition-transform active:scale-95"
-                title={isPlaying ? 'Pausar narração' : 'Iniciar narração em voz alta'}
+                title={isPlaying ? 'Pausar' : 'Reproducir'}
+                aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
               >
                 {isPlaying ? (
                   <Pause className="w-5 h-5 fill-slate-950" />
@@ -506,7 +508,8 @@ export default function OuvirCapitulo() {
                 onClick={nextParagraph}
                 disabled={currentIndex >= totalParagraphs - 1}
                 className="h-9 w-9 text-foreground hover:bg-muted"
-                title="Avançar para o próximo parágrafo"
+                title="Párrafo siguiente"
+                aria-label="Párrafo siguiente"
               >
                 <SkipForward className="w-4 h-4" />
               </Button>
@@ -516,7 +519,8 @@ export default function OuvirCapitulo() {
                 variant="ghost"
                 onClick={() => goToParagraph(0)}
                 className="h-9 w-9 text-muted-foreground hover:text-foreground hidden sm:inline-flex"
-                title="Recomeçar do início do capítulo"
+                title="Reiniciar capítulo"
+                aria-label="Reiniciar capítulo"
               >
                 <RotateCcw className="w-4 h-4" />
               </Button>
@@ -534,7 +538,7 @@ export default function OuvirCapitulo() {
               {navLinks.next && (
                 <Button asChild size="sm" variant="ghost" className="text-xs h-9">
                   <Link to={navLinks.next.route} className="flex items-center gap-1">
-                    <span className="hidden sm:inline">Próximo</span>
+                    <span className="hidden sm:inline">Siguiente</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </Button>

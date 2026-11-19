@@ -1,5 +1,5 @@
-/* Página pública de entrega (/entrega) — material de instruções em português
-   para o cliente final do usuário. Não faz parte do audiolivro em si. */
+/* Página pública de entrega (/entrega) — material de instrucciones en español para el
+   cliente final del usuario. No forma parte del audiolibro en sí. */
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -9,33 +9,33 @@ import { cn } from '@/lib/utils'
 const ACCESS_URL = 'https://conversor-de-audiolivro-db64f.goskip.app'
 
 const USAGE_STEPS: string[] = [
-  'Abra o link no navegador do seu celular ou computador (Chrome, Safari, Edge — qualquer navegador atual).',
-  'Na tela inicial, toque em “Continuar de onde parei” para retomar a escuta, ou abra o “Sumário” para ver tudo.',
-  'Escolha o conteúdo: uma das 7 partes da guia, os exemplos práticos, o plano de 21 dias ou os extras.',
-  'Toque no botão de play para ouvir a narração em espanhol, acompanhando o texto destacado na tela.',
-  'Use os controles do player: play/pause, voltar ou avançar parágrafo e ajustar a velocidade de 0,75x a 1,5x.',
-  'No seletor do player, escolha a voz feminina ou masculina da narração.',
-  'O progresso é salvo automaticamente no próprio navegador: ao voltar ao link, o audiolivro continua de onde você parou.',
+  'Abre el enlace en el navegador de tu celular o computadora (Chrome, Safari, Edge o cualquier navegador actual).',
+  'En la pantalla de inicio, toca «Continuar donde me quedé» para retomar la escucha, o abre el «Índice» para ver todo.',
+  'Elige el contenido: una de las 7 partes de la guía, los ejemplos prácticos, el plan de 21 días o los extras.',
+  'Toca el botón «Reproducir» para escuchar la narración en español, siguiendo el texto destacado en pantalla.',
+  'Usa los controles del reproductor: Reproducir/Pausar, Párrafo anterior o Párrafo siguiente, y ajusta la velocidad de 0,75x a 1,5x.',
+  'En el selector del reproductor, elige la voz femenina o masculina de la narración.',
+  'El progreso se guarda automáticamente en el propio navegador: al volver al enlace, el audiolibro continúa donde te quedaste.',
 ]
 
 const FAQ: { question: string; answer: string }[] = [
   {
-    question: 'Preciso de login ou senha?',
-    answer: 'Não. O audiolivro é aberto: basta acessar o link e começar a ouvir.',
+    question: '¿Necesito inicio de sesión o contraseña?',
+    answer: 'No. El audiolibro está abierto: basta con acceder al enlace y empezar a escuchar.',
   },
   {
-    question: 'Funciona no celular?',
-    answer: 'Sim. Funciona em qualquer navegador, no celular ou no computador.',
+    question: '¿Funciona en el celular?',
+    answer: 'Sí. Funciona en cualquier navegador, en el celular o en la computadora.',
   },
   {
-    question: 'O progresso passa para outro aparelho?',
+    question: '¿El progreso pasa a otro dispositivo?',
     answer:
-      'Não. O progresso fica salvo no navegador de cada dispositivo — se trocar de aparelho, basta abrir o sumário e retomar manualmente.',
+      'No. El progreso queda guardado en el navegador de cada dispositivo; si cambias de dispositivo, abre el índice y retoma manualmente.',
   },
   {
-    question: 'Posso baixar o áudio?',
+    question: '¿Puedo descargar el audio?',
     answer:
-      'Não. A narração é gerada em tempo real pelo navegador enquanto você escuta, por isso é necessário ter internet para ouvir.',
+      'No. La narración se genera en tiempo real por el navegador mientras escuchas, por eso necesitas conexión a internet para escuchar.',
   },
 ]
 
@@ -48,7 +48,7 @@ function CopyLinkRow() {
     try {
       await navigator.clipboard.writeText(ACCESS_URL)
     } catch {
-      // Sem permissão da área de transferência: o link continua visível como texto para copiar manualmente.
+      // Sin permiso del portapapeles: el enlace sigue visible como texto para copiarlo manualmente.
     }
     setCopied(true)
     window.setTimeout(() => setCopied(false), 2000)
@@ -66,7 +66,7 @@ function CopyLinkRow() {
       </a>
       <div data-no-print>
         <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
-          {copied ? 'Link copiado!' : 'Copiar link'}
+          {copied ? '¡Enlace copiado!' : 'Copiar enlace'}
         </Button>
       </div>
     </div>
@@ -82,19 +82,19 @@ export default function Entrega() {
             Material de entrega
           </p>
           <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
-            Audiolivro — Habla en público con más confianza
+            Audiolibro — Habla en público con más confianza
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
-            Guia prática em espanhol, em formato de audiolivro com narração por voz, para
-            desenvolver confiança ao falar em público.
+            Guía práctica en español, en formato de audiolibro con narración por voz, para
+            desarrollar confianza al hablar en público.
           </p>
         </header>
 
-        {/* Acesso */}
+        {/* Acceso */}
         <Card className="mb-8 border-amber-500/50">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl">
-              <span aria-hidden="true">🔗</span> Acesso ao audiolivro
+              <span aria-hidden="true">🔗</span> Acceso al audiolibro
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -105,23 +105,23 @@ export default function Entrega() {
                 className="w-full bg-amber-500 text-amber-950 hover:bg-amber-400 sm:w-auto"
               >
                 <a href={ACCESS_URL} target="_blank" rel="noopener noreferrer">
-                  Abrir o audiolivro
+                  Abrir el audiolibro
                 </a>
               </Button>
             </div>
             <div>
               <p className="mb-1 text-sm font-medium text-muted-foreground">
-                Ou copie o link abaixo:
+                O copia el enlace de abajo:
               </p>
               <CopyLinkRow />
             </div>
           </CardContent>
         </Card>
 
-        {/* Instruções de uso */}
+        {/* Instrucciones de uso */}
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle className="text-xl">Como usar — passo a passo</CardTitle>
+            <CardTitle className="text-xl">Cómo usar — paso a paso</CardTitle>
           </CardHeader>
           <CardContent>
             <ol className="space-y-4">
@@ -142,16 +142,16 @@ export default function Entrega() {
           </CardContent>
         </Card>
 
-        {/* Dicas de voz */}
+        {/* Consejos de voz */}
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle className="text-xl">Dicas para melhorar a voz</CardTitle>
+            <CardTitle className="text-xl">Consejos para mejorar la voz</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 leading-relaxed">
             <p>
-              A narração usa as <strong>vozes já instaladas no seu próprio aparelho</strong>, por
-              isso a qualidade do áudio pode variar de um dispositivo para outro. Para uma voz mais
-              natural, siga as dicas abaixo:
+              La narración usa las <strong>voces ya instaladas en tu propio dispositivo</strong>,
+              por eso la calidad del audio puede variar de un dispositivo a otro. Para una voz más
+              natural, sigue estos consejos:
             </p>
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
@@ -159,9 +159,9 @@ export default function Entrega() {
                   📱
                 </span>
                 <span>
-                  <strong>No iPhone:</strong> vá em Ajustes → Acessibilidade → Conteúdo Falado →
-                  Vozes → Espanhol e baixe a voz <strong>“Mónica (melhorada)”</strong> para uma
-                  narração mais clara e natural.
+                  <strong>En el iPhone:</strong> ve a Ajustes → Accesibilidad → Contenido hablado →
+                  Voces → Español y descarga la voz <strong>«Mónica (mejorada)»</strong> para una
+                  narración más clara y natural.
                 </span>
               </li>
               <li className="flex items-start gap-2">
@@ -169,8 +169,8 @@ export default function Entrega() {
                   💻
                 </span>
                 <span>
-                  <strong>No computador:</strong> prefira usar o Chrome ou o Edge, com vozes em
-                  espanhol instaladas no sistema — a qualidade fica bem melhor.
+                  <strong>En la computadora:</strong> prefiere usar Chrome o Edge, con voces en
+                  español instaladas en el sistema; la calidad es mucho mejor.
                 </span>
               </li>
               <li className="flex items-start gap-2">
@@ -178,18 +178,18 @@ export default function Entrega() {
                   📶
                 </span>
                 <span>
-                  <strong>Importante:</strong> é necessário estar conectado à internet para ouvir a
-                  narração.
+                  <strong>Importante:</strong> es necesario estar conectado a internet para escuchar
+                  la narración.
                 </span>
               </li>
             </ul>
           </CardContent>
         </Card>
 
-        {/* FAQ */}
+        {/* Preguntas frecuentes */}
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle className="text-xl">Perguntas frequentes</CardTitle>
+            <CardTitle className="text-xl">Preguntas frecuentes</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {FAQ.map((item, index) => (
@@ -203,7 +203,7 @@ export default function Entrega() {
           </CardContent>
         </Card>
 
-        {/* Ações — impressas fora */}
+        {/* Acciones — impresas fuera */}
         <div data-no-print className="flex flex-col items-center gap-3 pb-6">
           <Button
             type="button"
@@ -211,19 +211,16 @@ export default function Entrega() {
             onClick={() => window.print()}
             className="w-full bg-amber-500 text-amber-950 hover:bg-amber-400 sm:w-auto"
           >
-            🖨️ Salvar instruções em PDF
+            🖨️ Guardar instrucciones en PDF
           </Button>
           <p className="max-w-md text-center text-sm text-muted-foreground">
-            Na janela de impressão, escolha “Salvar como PDF”. Guarde o arquivo para subir na
-            Hotmart junto com o produto.
+            En la ventana de impresión, elige «Guardar como PDF». Guarda el archivo para subirlo a
+            Hotmart junto con el producto.
           </p>
         </div>
 
         <footer className="border-t pt-6 text-center text-xs text-muted-foreground">
-          <p>
-            Audiolivro — Habla en público con más confianza · Narração em espanhol, instruções em
-            português.
-          </p>
+          <p>Audiolibro — Habla en público con más confianza · Material de entrega en español.</p>
         </footer>
       </div>
     </div>
