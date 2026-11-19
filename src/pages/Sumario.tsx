@@ -25,14 +25,14 @@ export default function Sumario() {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-          Índice do Audiolivro
+          Índice del audiolibro
         </div>
         <h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
-          Sumário Geral do Conteúdo
+          Índice general del contenido
         </h1>
         <p className="text-muted-foreground text-sm sm:text-base max-w-2xl leading-relaxed">
-          Escolha qualquer uma das 7 partes da guia, os exemplos de discursos, os 21 dias de
-          treinamento diário ou os extras para ouvir narrado em voz alta.
+          Elige cualquiera de las 7 partes de la guía, los ejemplos de discursos, los 21 días de
+          entrenamiento diario o los extras para escuchar narrados en voz alta.
         </p>
       </div>
 
@@ -47,13 +47,13 @@ export default function Sumario() {
             Todos
           </TabsTrigger>
           <TabsTrigger value="partes" className="text-xs sm:text-sm py-2">
-            7 Partes ({guideParts.length})
+            7 partes ({guideParts.length})
           </TabsTrigger>
           <TabsTrigger value="plan21" className="text-xs sm:text-sm py-2">
-            Plano 21 Dias
+            Plan 21 días
           </TabsTrigger>
           <TabsTrigger value="ejemplos" className="text-xs sm:text-sm py-2">
-            Exemplos ({guideExamples.length})
+            Ejemplos ({guideExamples.length})
           </TabsTrigger>
           <TabsTrigger value="extras" className="text-xs sm:text-sm py-2">
             Extras ({guideExtras.length})
@@ -69,10 +69,10 @@ export default function Sumario() {
               <span className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm font-bold">
                 7
               </span>
-              As 7 Partes da Guia
+              Las 7 partes de la guía
             </h2>
             <span className="text-xs text-muted-foreground">
-              Fundamentos da comunicação e oratória
+              Fundamentos de la comunicación y la oratoria
             </span>
           </div>
 
@@ -114,11 +114,11 @@ export default function Sumario() {
                               variant="outline"
                               className="border-amber-500 text-amber-600 dark:text-amber-400 text-xs"
                             >
-                              Parou aqui
+                              Te quedaste aquí
                             </Badge>
                           )}
                           <span className="text-xs text-muted-foreground">
-                            ~{part.estimatedMinutes} min · {part.sections.length} seções
+                            ~{part.estimatedMinutes} min · {part.sections.length} secciones
                           </span>
                         </div>
                         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -155,30 +155,30 @@ export default function Sumario() {
               <span className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm font-bold">
                 <Calendar className="w-4 h-4" />
               </span>
-              Plano de 21 Dias de Treinamento
+              Plan de 21 días de entrenamiento
             </h2>
             <Link
               to="/plano-21-dias"
               className="text-xs font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1"
             >
-              Ver página dedicada do plano <ChevronRight className="w-3.5 h-3.5" />
+              Ver página dedicada del plan <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           <div className="p-4 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <h3 className="font-bold text-sm sm:text-base text-foreground">
-                21 sessões de áudio guiado com exercícios diários
+                21 sesiones de audio guiado con ejercicios diarios
               </h3>
               <p className="text-xs text-muted-foreground max-w-xl leading-relaxed">
-                Cada dia inclui narração explicativa, instruções da prática, registro de reflexão
-                guiado e lista de comprobación para marcar ao concluir.
+                Cada día incluye narración explicativa, instrucciones de la práctica, registro de
+                reflexión guiado y lista de comprobación para marcar al completar.
               </p>
             </div>
             <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white shrink-0">
               <Link to="/plano-21-dias" className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                Explorar os 21 Dias
+                Explorar los 21 días
               </Link>
             </Button>
           </div>
@@ -225,7 +225,7 @@ export default function Sumario() {
                           className="flex items-center justify-center gap-1.5"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
-                          <span>Ouvir Sessão</span>
+                          <span>Escuchar sesión</span>
                         </Link>
                       </Button>
                     </CardContent>
@@ -245,10 +245,10 @@ export default function Sumario() {
               <span className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm font-bold">
                 <Award className="w-4 h-4" />
               </span>
-              Exemplos Completos de Discursos
+              Ejemplos completos de discursos
             </h2>
             <span className="text-xs text-muted-foreground">
-              Modelos narrados de discursos reais
+              Modelos narrados de discursos reales
             </span>
           </div>
 
@@ -290,7 +290,7 @@ export default function Sumario() {
                     >
                       <Link to={`/ouvir/${ex.id}`} className="flex items-center gap-1.5">
                         <Play className="w-4 h-4 fill-white" />
-                        <span>Ouvir Modelo</span>
+                        <span>Escuchar modelo</span>
                       </Link>
                     </Button>
                   </CardContent>
@@ -309,10 +309,10 @@ export default function Sumario() {
               <span className="w-7 h-7 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-sm font-bold">
                 +
               </span>
-              Extras da Guia e Listas de Emergência
+              Extras de la guía y listas de emergencia
             </h2>
             <span className="text-xs text-muted-foreground">
-              Ferramentas de apoio e consulta rápida
+              Herramientas de apoyo y consulta rápida
             </span>
           </div>
 
@@ -355,7 +355,7 @@ export default function Sumario() {
                     >
                       <Link to={`/ouvir/${extra.id}`} className="flex items-center gap-1.5">
                         <Play className="w-4 h-4 fill-current" />
-                        <span>Ouvir Extra</span>
+                        <span>Escuchar extra</span>
                       </Link>
                     </Button>
                   </CardContent>

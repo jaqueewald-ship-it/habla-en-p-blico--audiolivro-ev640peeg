@@ -14,11 +14,7 @@ export default function Layout() {
       </main>
       <footer className="border-t py-6 bg-background text-xs text-muted-foreground">
         <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p>
-            Guía <strong>Habla con más confianza</strong> · Audiolibro práctico en español con
-            narración por voz sintetizada en tiempo real.
-          </p>
-          <p>Progresso salvo localmente no seu navegador.</p>
+          <p>Narración por voz sintetizada. Tu progreso se guarda en este navegador.</p>
         </div>
       </footer>
     </div>

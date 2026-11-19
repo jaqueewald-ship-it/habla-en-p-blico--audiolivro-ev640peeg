@@ -20,7 +20,7 @@ export const guideParts: GuidePart[] = [
           'Cómo usar el plan de 21 días. Cada sesión propone entre diez y veinte minutos de preparación, práctica y registro. Puedes distribuirlos a lo largo del día. Los 21 días son una organización del entrenamiento, no un plazo garantizado de cambio. Si necesitas repetir una sesión o descansar, continúa desde donde te quedaste. No tienes que reiniciar.',
           'Lo que necesitas: papel, un temporizador y, de forma opcional, un dispositivo para grabarte. Desde la primera semana se proponen interacciones pequeñas. Si no tienes a alguien disponible, usa la alternativa individual y agenda una interacción cuando sea posible. No publiques grabaciones ni grabes a otras personas sin su permiso.',
           'Tu meta concreta: elige algo observable, como explicar una propuesta en una reunión durante un minuto. El progreso no exige dejar de sentir nervios.',
-          'Materiales que acompañan la guía: un cuaderno imprimible con 21 fichas diarias y registros de seguimiento, y 30 modelos de intervención con ejemplo y plantilla para completar.',
+          'Materiales que acompañan la guía: «El cuaderno de los 21 días» (21 fichas diarias y registros de seguimiento) y «Las 30 escaletas listas» (30 modelos de intervención con ejemplo y plantilla para completar).',
           'Antes de empezar: qué es y qué no es este libro. Es un material de entrenamiento práctico para manejar la ansiedad al hablar en público. No es una terapia, no diagnostica ni trata ningún trastorno, y no sustituye la consulta con un médico o un psicólogo. Si la ansiedad te impide vivir tu día a día, habla con un profesional de la salud. Los resultados varían de una persona a otra.',
         ],
       },

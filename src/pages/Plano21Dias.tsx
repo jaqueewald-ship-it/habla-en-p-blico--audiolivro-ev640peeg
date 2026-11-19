@@ -46,24 +46,24 @@ export default function Plano21Dias() {
   const phases = [
     {
       id: '1',
-      title: 'Fase 1: Consciência Corporal e Desativação do Medo',
+      title: 'Fase 1: Conciencia corporal y desactivación del miedo',
       days: 'Días 1 a 7',
       description:
-        'Respiração diafragmática 4-4-4, postura de enraizamento, desarticulação da autocrítica e primeira intervenção curta.',
+        'Respiración diafragmática 4-4-4, postura de anclaje, desactivación de la autocrítica y primera intervención corta.',
     },
     {
       id: '2',
-      title: 'Fase 2: Estrutura do Mensagem e Técnicas de Impacto',
+      title: 'Fase 2: Estructura del mensaje y técnicas de impacto',
       days: 'Días 8 a 14',
       description:
-        'O gancho de 30s, a regra de três, PAS, microhistórias, contato visual do farol e chamadas para ação contundentes.',
+        'El gancho de 30 s, la regla de tres, PAS, microhistorias, contacto visual del faro y llamadas a la acción contundentes.',
     },
     {
       id: '3',
-      title: 'Fase 3: Maestria Cênica, Agilidade e Simulação Real',
+      title: 'Fase 3: Maestría escénica, agilidad y simulación real',
       days: 'Días 15 a 21',
       description:
-        'Engrenagens vocais, método PREP para improvisar, protocolo PAR contra objeções, mente em branco e formatura.',
+        'Calentamiento vocal, método PREP para improvisar, protocolo PAR contra objeciones, mente en blanco y graduación.',
     },
   ]
 
@@ -81,14 +81,14 @@ export default function Plano21Dias() {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs font-semibold">
           <Calendar className="w-3.5 h-3.5 text-blue-600" />
-          Programa Prático Diário
+          Programa práctico diario
         </div>
         <h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
-          Plano de 21 Dias de Treinamento
+          Plan de 21 días de entrenamiento
         </h1>
         <p className="text-muted-foreground text-sm sm:text-base max-w-2xl leading-relaxed">
-          Transforme sua comunicação com 10 a 15 minutos diários de áudio guiado em espanhol. Cada
-          dia inclui a sessão narrada, o registro de reflexão e a lista de comprobación.
+          Transforma tu comunicación con 10 a 15 minutos diarios de audio guiado en español. Cada
+          día incluye la sesión narrada, el registro de reflexión y la lista de comprobación.
         </p>
       </div>
 
@@ -99,10 +99,10 @@ export default function Plano21Dias() {
             <div>
               <h3 className="font-bold text-base text-foreground flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-blue-600" />
-                Seu progresso no programa de 21 dias
+                Tu progreso en el programa de 21 días
               </h3>
               <p className="text-xs text-muted-foreground">
-                {completedDaysCount} de 21 dias concluídos
+                {completedDaysCount} de 21 días completados
               </p>
             </div>
             <span className="text-2xl font-black text-blue-600 dark:text-blue-400">
@@ -117,7 +117,7 @@ export default function Plano21Dias() {
           {/* Seletor de gênero da voz — vale para a narração de todos os dias */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-xs text-muted-foreground">
-              Voz da narração (vale para todos os capítulos e dias)
+              Voz de la narración (vale para todos los capítulos y días)
             </span>
             <VoiceGenderSelect value={voiceGender} onChange={handleVoiceGenderChange} />
           </div>
@@ -133,7 +133,7 @@ export default function Plano21Dias() {
         >
           <TabsList className="grid grid-cols-2 sm:grid-cols-4 h-auto p-1 bg-muted/60">
             <TabsTrigger value="all" className="text-xs sm:text-sm py-2">
-              Todos os 21 Dias
+              Todos los 21 días
             </TabsTrigger>
             <TabsTrigger value="1" className="text-xs sm:text-sm py-2">
               Fase 1 (Días 1-7)
@@ -219,7 +219,7 @@ export default function Plano21Dias() {
                 <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs text-muted-foreground">
                   <Badge variant="outline" className="text-xs bg-background/50 border-border">
                     <BookOpen className="w-3 h-3 mr-1 text-amber-500" />
-                    Sessão de Áudio
+                    Sesión de audio
                   </Badge>
                   {day.registro && (
                     <Badge variant="outline" className="text-xs bg-background/50 border-border">
@@ -230,7 +230,7 @@ export default function Plano21Dias() {
                   {day.checklist && (
                     <Badge variant="outline" className="text-xs bg-background/50 border-border">
                       <CheckCircle2 className="w-3 h-3 mr-1 text-emerald-500" />
-                      Lista de Comprobación
+                      Lista de comprobación
                     </Badge>
                   )}
                 </div>
@@ -247,7 +247,7 @@ export default function Plano21Dias() {
                   >
                     <Link to={`/ouvir/${dayId}`}>
                       <Play className="w-4 h-4 fill-current" />
-                      <span>{isDone ? 'Ouvir Novamente' : 'Ouvir Sessão do Dia'}</span>
+                      <span>{isDone ? 'Escuchar de nuevo' : 'Escuchar la sesión del día'}</span>
                     </Link>
                   </Button>
                 </div>
